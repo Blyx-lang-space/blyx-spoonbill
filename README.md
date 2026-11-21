@@ -1,10 +1,14 @@
-<img src="assets/logo.png" width="112" height="112" alt="Spoonbill logo">
+<img src="assets/logo.png" width="112" height="112" alt="A roseate spoonbill turns its wide, spoon-shaped bill towards the viewer.">
 
 # Spoonbill
 
 Preflight caption cue timings against an explicit overlap policy. This Blyx workflow framework is part of the documents, images and media collection.
 
 Two cues touching at one endpoint are consecutive; two cues occupying the same frame overlap. Apply a policy using exact tick boundaries. [W3C, WebVTT cues](https://www.w3.org/TR/webvtt1/)
+
+## Editor extension
+
+Install **RahulChaube.blyx-spoonbill** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-spoonbill-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/spoonbill#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-spoonbill-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-spoonbill-starter-0.1.0.zip)
 
 ## Install and run
 
@@ -86,7 +90,7 @@ This release includes identical copies of both library modules so a tagged clone
 
 ## Verification and contributions
 
-The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-spoonbill/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The package artwork uses [Lucide icons](https://lucide.dev/license); see [artwork notices](assets/NOTICE.txt).
+The regression suite in [tests.blyx](tests.blyx) checks the example, boundary cases and invalid inputs. Include a short reproducer and your compiler version in [an issue](https://github.com/Rahulchaube1/blyx-spoonbill/issues). The source is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). The [artwork notice](assets/NOTICE.txt) records credits for earlier editions.
 
 ## Connect with Rahul Chaube
 
