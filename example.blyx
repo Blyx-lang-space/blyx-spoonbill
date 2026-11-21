@@ -1,0 +1,16 @@
+use spoonbill;
+
+fn main() {
+    let starts = [0, 20];
+    let ends = [30, 60];
+    let numerator = 1.0;
+    let denominator = 30.0;
+    let allow_overlap = 0.0;
+    let result = spoonbill_captions(starts, ends, numerator, denominator, allow_overlap);
+    if len(result) == 0 { println!("invalid"); return; }
+    let mut i = 0;
+    while i < len(result) {
+        println!(at(result, i));
+        i += 1;
+    }
+}

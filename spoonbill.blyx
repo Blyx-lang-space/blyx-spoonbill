@@ -1,0 +1,58 @@
+use timebase;
+use cueoverlap;
+
+fn spoonbill_finite(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value - value == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn spoonbill_counts(values: vector) -> bool {
+    let mut i = 0;
+    while i < len(values) {
+        let value = at(values, i);
+        if !(value >= 0.0 && value <= 9007199254740991.0 && value % 1.0 == 0.0) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+fn spoonbill_compute(starts: vector, ends: vector, numerator: f64, denominator: f64, allow_overlap: f64) -> vector {
+    if allow_overlap > 1.0 {
+        return [];
+    }
+    let cues = cueoverlap_trace(starts, ends);
+    if len(cues) == 0 {
+        return [];
+    }
+    let duration = timebase_frame(at(cues, 2), numerator, denominator);
+    if len(duration) == 0 {
+        return [];
+    }
+    let mut ok = 0;
+    if allow_overlap == 1.0 || at(cues, 0) == 0.0 {
+        ok = 1;
+    }
+    [ok, at(cues, 0), at(cues, 1), at(duration, 0)]
+}
+
+// Preflight caption cue timings against an explicit overlap policy.
+// Returns [accepted, overlapping cue count, first overlap index, cue-track span in seconds]. Some subtitle tracks allow overlaps; the caller chooses the policy.
+pub fn spoonbill_captions(starts: vector, ends: vector, numerator: f64, denominator: f64, allow_overlap: f64) -> vector {
+    if !spoonbill_counts(starts) { return []; }
+    if !spoonbill_counts(ends) { return []; }
+    if !(numerator >= 1.0 && numerator <= 9007199254740991.0 && numerator % 1.0 == 0.0) { return []; }
+    if !(denominator >= 1.0 && denominator <= 9007199254740991.0 && denominator % 1.0 == 0.0) { return []; }
+    if !(allow_overlap >= 0.0 && allow_overlap <= 9007199254740991.0 && allow_overlap % 1.0 == 0.0) { return []; }
+    let result = spoonbill_compute(starts, ends, numerator, denominator, allow_overlap);
+    if !spoonbill_finite(result) { return []; }
+    result
+}
