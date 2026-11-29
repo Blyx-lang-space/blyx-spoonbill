@@ -6,6 +6,9 @@ Preflight caption cue timings against an explicit overlap policy. This Blyx work
 
 Two cues touching at one endpoint are consecutive; two cues occupying the same frame overlap. Apply a policy using exact tick boundaries. [W3C, WebVTT cues](https://www.w3.org/TR/webvtt1/)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-spoonbill](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-spoonbill.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-spoonbill)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-spoonbill** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-spoonbill-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/spoonbill#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-spoonbill-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-spoonbill-starter-0.1.0.zip)
