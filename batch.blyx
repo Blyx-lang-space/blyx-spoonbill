@@ -1,0 +1,50 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use spoonbill;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn spoonbill_batch_header() -> str { "starts\tends\tnumerator\tdenominator\tallow_overlap" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn spoonbill_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 5 { return [-1]; }
+    let raw_starts = text_trim(args_at(fields, 0));
+    let starts = batch_numbers(raw_starts);
+    if len(starts) == 0 && raw_starts != "[]" { return [1]; }
+    let raw_ends = text_trim(args_at(fields, 1));
+    let ends = batch_numbers(raw_ends);
+    if len(ends) == 0 && raw_ends != "[]" { return [2]; }
+    let raw_numerator = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_numerator) { return [3]; }
+    let numerator = text_number(raw_numerator);
+    let raw_denominator = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_denominator) { return [4]; }
+    let denominator = text_number(raw_denominator);
+    let raw_allow_overlap = text_trim(args_at(fields, 4));
+    if !text_is_number(raw_allow_overlap) { return [5]; }
+    let allow_overlap = text_number(raw_allow_overlap);
+    let result = spoonbill_captions(starts, ends, numerator, denominator, allow_overlap);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}

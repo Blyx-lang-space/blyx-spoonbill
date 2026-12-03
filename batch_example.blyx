@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(spoonbill_batch_header());
+    println!(spoonbill_batch_record("0,20\t30,60\t1.0\t30.0\t0.0"));
+    println!(spoonbill_batch_record("0,20\t30,60\t1.0\t30.0\t1.0"));
+}
